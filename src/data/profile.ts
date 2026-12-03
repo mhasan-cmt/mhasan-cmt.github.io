@@ -22,7 +22,7 @@ export const profile = {
 export const stats = [
   { value: '4+', label: 'Years building' },
   { value: '2×', label: 'AWS certified' },
-  { value: '65+', label: 'Projects shipped' },
+  { value: '35+', label: 'Projects shipped' },
 ];
 
 // Stickers scattered across the hero panel.
