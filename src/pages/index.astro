@@ -1,0 +1,320 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import portrait from '../assets/profile.png';
+import {
+  profile,
+  stats,
+  stickers,
+  skills,
+  experience,
+  projects,
+  certifications,
+  publications,
+  education,
+} from '../data/profile';
+
+const featured = projects.filter((p) => p.featured);
+const more = projects.filter((p) => !p.featured);
+
+// Fixed tilt pattern for hero stickers (deterministic, no hydration needed).
+const tilts = [-4, 3, -2, 5, -3, 2, 4, -5, 1, -2, 3, -4];
+
+const nav = [
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#certifications', label: 'Certs' },
+  { href: '#contact', label: 'Contact' },
+];
+
+const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices', 'PostgreSQL', 'Docker', 'Odoo ERP', 'Amazon Lex'];
+---
+
+<Base
+  title={`${profile.name} — ${profile.role}`}
+  description={`${profile.name}: ${profile.headline} Based in ${profile.location}.`}
+>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="logo" href="#top" aria-label={`${profile.shortName}, home`}>
+        <span class="logo__mark" aria-hidden="true"><span>M</span><span>H</span><span>D</span><span>V</span></span>
+        <span>MAHMUDUL</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links" id="nav-links" data-nav-links>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+        </button>
+        <button class="theme-toggle menu-btn" type="button" data-menu-btn aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </button>
+        <a class="btn btn--red btn--sm" href="#contact">Hire me</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__left">
+          <span class="badge"><span class="badge__dot"></span>Open to opportunities</span>
+          <h1 class="hero__title">
+            Build<br /><span class="accent">Systems</span><br />That Scale<span class="dot">.</span>
+          </h1>
+          <p class="hero__intro">
+            I'm <strong>{profile.name}</strong>, a {profile.role.toLowerCase()}: {profile.headline}
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--red" href="#projects">See my work <span aria-hidden="true">→</span></a>
+            <a class="btn" href={profile.resume} download>Download résumé <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="stats">
+            {stats.map((s) => (
+              <div class="stat">
+                <div class="stat__value">{s.value}</div>
+                <div class="stat__label">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="hero__right">
+          <span class="hero__watermark" aria-hidden="true">&lt;/&gt;</span>
+          <ul class="stickers" aria-label="Core technologies">
+            {stickers.map((s, i) => <li class="sticker" style={`--r:${tilts[i % tilts.length]}deg`}>{s}</li>)}
+          </ul>
+          <div class="portrait-card">
+            <Image src={portrait} alt={`Portrait of ${profile.name}`} width={260} height={260} loading="eager" />
+            <div>
+              <p class="portrait-card__name">{profile.name}</p>
+              <p class="portrait-card__role">{profile.role}</p>
+              <p class="portrait-card__loc">📍 {profile.location}</p>
+              <span class="aws-pill">AWS Certified Solutions Architect</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        {[...marquee, ...marquee].map((m) => <span class="marquee__item">{m}</span>)}
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about__photo reveal">
+          <Image src={portrait} alt={`${profile.name} in a navy blazer`} width={720} height={720} />
+          <span class="sticker">Dhaka → Worldwide</span>
+        </div>
+        <div class="about__text reveal">
+          <span class="eyebrow">// About me</span>
+          <h2 class="section__title" style="margin-bottom:1.5rem">Backend brain.<br /><span class="accent">Cloud</span> hands.</h2>
+          {profile.bio.map((p) => <p>{p}</p>)}
+          <div class="feature-list">
+            <div class="card feature">
+              <span class="feature__num">1</span>
+              <h3>Production APIs</h3>
+              <p>Spring Boot services, secured, tested and shipped with CI/CD.</p>
+            </div>
+            <div class="card feature">
+              <span class="feature__num">2</span>
+              <h3>AI Voice &amp; IVR</h3>
+              <p>Amazon Connect, Lex and LLM self-service for contact centers.</p>
+            </div>
+            <div class="card feature">
+              <span class="feature__num">3</span>
+              <h3>ERP Delivery</h3>
+              <p>Odoo 19 implementations, custom modules and data migrations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">// Toolbox</span>
+            <h2 class="section__title">Skills &amp; <span class="accent">Stack</span></h2>
+          </div>
+          <p class="section__sub">Tools I use daily to design, build and run backend systems in production.</p>
+        </div>
+        <div class="skills-grid">
+          {skills.map((g) => (
+            <div class="card skill-card reveal">
+              <h3>{g.title}</h3>
+              <ul class="chips">{g.items.map((i) => <li class="chip">{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">// Career</span>
+            <h2 class="section__title">Where I've <span class="accent">Worked</span></h2>
+          </div>
+          <p class="section__sub">Remote roles with US-based companies since 2022.</p>
+        </div>
+        <ol class="timeline" style="list-style:none;margin:0">
+          {experience.map((job) => (
+            <li class={`card job reveal ${job.period.includes('Present') ? 'job--current' : ''}`}>
+              <div class="job__top">
+                <h3 class="job__role">{job.role} <span class="job__company">@ {job.company}</span></h3>
+                <span class="job__period">{job.period}</span>
+              </div>
+              <p class="job__place">{job.place}</p>
+              <ul>{job.points.map((p) => <li>{p}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">// Selected work</span>
+            <h2 class="section__title">Things I've <span class="accent">Built</span></h2>
+          </div>
+          <a class="btn btn--sm" href={profile.github} target="_blank" rel="noopener">All repos on GitHub ↗</a>
+        </div>
+
+        <div class="projects-featured">
+          {featured.map((p) => (
+            <article class="card project reveal">
+              <span class="project__label">Featured</span>
+              <h3 class="project__name">{p.name}</h3>
+              <p class="project__tagline">{p.tagline}</p>
+              <p class="project__desc">{p.description}</p>
+              <ul class="chips">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+              <div class="project__links">
+                {p.links.map((l, i) => (
+                  <a class={`btn btn--sm ${i === 0 ? 'btn--red' : ''}`} href={l.href} target="_blank" rel="noopener">
+                    {l.label} ↗
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <h3 class="subhead reveal">More projects</h3>
+        <div class="projects-more">
+          {more.map((p) =>
+            p.links[0] ? (
+              <a class="card mini reveal" href={p.links[0].href} target="_blank" rel="noopener">
+                <h3>{p.name} <span aria-hidden="true">↗</span></h3>
+                <p>{p.description}</p>
+                <ul class="chips">{p.stack.slice(0, 3).map((s) => <li class="chip">{s}</li>)}</ul>
+              </a>
+            ) : (
+              <div class="card mini reveal">
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+                <ul class="chips">{p.stack.slice(0, 3).map((s) => <li class="chip">{s}</li>)}</ul>
+              </div>
+            ),
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">// Credentials</span>
+            <h2 class="section__title">Certi<span class="accent">fied</span></h2>
+          </div>
+          <p class="section__sub">Verified credentials in cloud architecture, contact centers and ERP.</p>
+        </div>
+        <div class="certs">
+          {certifications.map((c) => (
+            <div class={`card cert reveal ${c.issuer.includes('Amazon') ? 'cert--aws' : ''}`}>
+              <span class="cert__code" aria-hidden="true">{c.code}</span>
+              <div>
+                <h3>{c.name}</h3>
+                <p>{c.issuer} · {c.year}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section section--alt" id="education">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">// Learning</span>
+            <h2 class="section__title">Education &amp; <span class="accent">Research</span></h2>
+          </div>
+        </div>
+        <div class="edu-grid">
+          {education.map((e) => (
+            <div class="card edu reveal">
+              <span class="job__period">{e.period}</span>
+              <h3>{e.degree}</h3>
+              <p>{e.school}</p>
+            </div>
+          ))}
+        </div>
+        {publications.map((p) => (
+          <div class="card publication reveal">
+            <span class="publication__tag">Publication</span>
+            <div>
+              <h3>{p.title}</h3>
+              <p>{p.venue}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- CTA / CONTACT -->
+    <section class="cta" id="contact">
+      <div class="container cta__grid">
+        <div class="reveal">
+          <h2 class="cta__title">Let's<br /><span>Build.</span></h2>
+          <p class="cta__lead">Hiring for a backend, cloud or contact-center role, or need a hand with an AWS or Odoo project? My inbox is open.</p>
+        </div>
+        <div class="contact-card reveal">
+          <p class="contact-card__email">{profile.email}</p>
+          <a class="btn btn--red" href={`mailto:${profile.email}`}>Send an email <span aria-hidden="true">→</span></a>
+          <a class="btn" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="btn" href={profile.github} target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn" href={profile.resume} download>Résumé (PDF) <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <span><a href="#top">Back to top ↑</a></span>
+    </div>
+  </footer>
+</Base>

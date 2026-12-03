@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+# Originals are copied into src/assets and public/
+/professional_picture.png
+/Resume.pdf
