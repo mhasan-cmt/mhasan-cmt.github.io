@@ -13,6 +13,7 @@ import {
   publications,
   education,
 } from '../data/profile';
+import { recommendations, fiverr, featuredReviews, otherReviews } from '../data/reviews';
 
 const featured = projects.filter((p) => p.featured);
 const more = projects.filter((p) => !p.featured);
@@ -22,23 +23,24 @@ const tilts = [-4, 3, -2, 5, -3, 2, 4, -5, 1, -2, 3, -4];
 
 const nav = [
   { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
+  { href: '#skills', label: 'Services' },
   { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
-  { href: '#certifications', label: 'Certs' },
+  { href: '#reviews', label: 'Reviews' },
+  { href: '#certifications', label: 'Certificates' },
   { href: '#contact', label: 'Contact' },
 ];
 
-const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices', 'PostgreSQL', 'Docker', 'Odoo ERP', 'Amazon Lex'];
+const marquee = ['Websites', 'Business apps', 'Phone assistants', 'Chatbots', 'Automation', 'Cloud hosting', 'Dashboards', 'Odoo setup'];
 ---
 
 <Base
-  title={`${profile.name} — ${profile.role}`}
+  title={`${profile.name} — Websites, Apps & Phone Assistants`}
   description={`${profile.name}: ${profile.headline} Based in ${profile.location}.`}
 >
   <header class="nav">
     <div class="container nav__inner">
-      <a class="logo" href="#top" aria-label={`${profile.shortName}, home`}>
+      <a class="logo" href="#top">
         <span class="logo__mark" aria-hidden="true"><span>M</span><span>H</span><span>D</span><span>V</span></span>
         <span>MAHMUDUL</span>
       </a>
@@ -67,10 +69,10 @@ const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices',
         <div class="hero__left">
           <span class="badge"><span class="badge__dot"></span>Open to opportunities</span>
           <h1 class="hero__title">
-            Build<br /><span class="accent">Systems</span><br />That Scale<span class="dot">.</span>
+            Software<br /><span class="accent">That Helps</span><br />Business<span class="dot">.</span>
           </h1>
           <p class="hero__intro">
-            I'm <strong>{profile.name}</strong>, a {profile.role.toLowerCase()}: {profile.headline}
+            I'm <strong>{profile.name}</strong>, a {profile.role.toLowerCase()}. {profile.headline}
           </p>
           <div class="hero__cta">
             <a class="btn btn--red" href="#projects">See my work <span aria-hidden="true">→</span></a>
@@ -88,7 +90,7 @@ const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices',
 
         <div class="hero__right">
           <span class="hero__watermark" aria-hidden="true">&lt;/&gt;</span>
-          <ul class="stickers" aria-label="Core technologies">
+          <ul class="stickers" aria-label="What I work on">
             {stickers.map((s, i) => <li class="sticker" style={`--r:${tilts[i % tilts.length]}deg`}>{s}</li>)}
           </ul>
           <div class="portrait-card">
@@ -97,7 +99,7 @@ const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices',
               <p class="portrait-card__name">{profile.name}</p>
               <p class="portrait-card__role">{profile.role}</p>
               <p class="portrait-card__loc">📍 {profile.location}</p>
-              <span class="aws-pill">AWS Certified Solutions Architect</span>
+              <span class="aws-pill">Amazon-certified cloud architect</span>
             </div>
           </div>
         </div>
@@ -119,23 +121,23 @@ const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices',
         </div>
         <div class="about__text reveal">
           <span class="eyebrow">// About me</span>
-          <h2 class="section__title" style="margin-bottom:1.5rem">Backend brain.<br /><span class="accent">Cloud</span> hands.</h2>
+          <h2 class="section__title" style="margin-bottom:1.5rem">Problems in.<br /><span class="accent">Working</span> tools out.</h2>
           {profile.bio.map((p) => <p>{p}</p>)}
           <div class="feature-list">
             <div class="card feature">
               <span class="feature__num">1</span>
-              <h3>Production APIs</h3>
-              <p>Spring Boot services, secured, tested and shipped with CI/CD.</p>
+              <h3>Web &amp; apps</h3>
+              <p>Secure, tested websites and business tools.</p>
             </div>
             <div class="card feature">
               <span class="feature__num">2</span>
-              <h3>AI Voice &amp; IVR</h3>
-              <p>Amazon Connect, Lex and LLM self-service for contact centers.</p>
+              <h3>Phone assistants</h3>
+              <p>Callers get answers without long waits.</p>
             </div>
             <div class="card feature">
               <span class="feature__num">3</span>
-              <h3>ERP Delivery</h3>
-              <p>Odoo 19 implementations, custom modules and data migrations.</p>
+              <h3>Business setup</h3>
+              <p>Accounting, sales and customers in one system.</p>
             </div>
           </div>
         </div>
@@ -147,16 +149,20 @@ const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices',
       <div class="container">
         <div class="section__head reveal">
           <div>
-            <span class="eyebrow">// Toolbox</span>
-            <h2 class="section__title">Skills &amp; <span class="accent">Stack</span></h2>
+            <span class="eyebrow">// Services</span>
+            <h2 class="section__title">What I can <span class="accent">Do for You</span></h2>
           </div>
-          <p class="section__sub">Tools I use daily to design, build and run backend systems in production.</p>
+          <p class="section__sub">Pick what sounds like your problem. Technical details are there if you want them.</p>
         </div>
         <div class="skills-grid">
           {skills.map((g) => (
             <div class="card skill-card reveal">
               <h3>{g.title}</h3>
-              <ul class="chips">{g.items.map((i) => <li class="chip">{i}</li>)}</ul>
+              <p>{g.summary}</p>
+              <details class="tech">
+                <summary>Technical details</summary>
+                <ul class="chips">{g.items.map((i) => <li class="chip">{i}</li>)}</ul>
+              </details>
             </div>
           ))}
         </div>
@@ -196,7 +202,7 @@ const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices',
             <span class="eyebrow">// Selected work</span>
             <h2 class="section__title">Things I've <span class="accent">Built</span></h2>
           </div>
-          <a class="btn btn--sm" href={profile.github} target="_blank" rel="noopener">All repos on GitHub ↗</a>
+          <a class="btn btn--sm" href={profile.github} target="_blank" rel="noopener">See my code on GitHub ↗</a>
         </div>
 
         <div class="projects-featured">
@@ -206,7 +212,10 @@ const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices',
               <h3 class="project__name">{p.name}</h3>
               <p class="project__tagline">{p.tagline}</p>
               <p class="project__desc">{p.description}</p>
-              <ul class="chips">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+              <details class="tech">
+                <summary>Technical details</summary>
+                <ul class="chips">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+              </details>
               <div class="project__links">
                 {p.links.map((l, i) => (
                   <a class={`btn btn--sm ${i === 0 ? 'btn--red' : ''}`} href={l.href} target="_blank" rel="noopener">
@@ -225,17 +234,63 @@ const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices',
               <a class="card mini reveal" href={p.links[0].href} target="_blank" rel="noopener">
                 <h3>{p.name} <span aria-hidden="true">↗</span></h3>
                 <p>{p.description}</p>
-                <ul class="chips">{p.stack.slice(0, 3).map((s) => <li class="chip">{s}</li>)}</ul>
               </a>
             ) : (
               <div class="card mini reveal">
                 <h3>{p.name}</h3>
                 <p>{p.description}</p>
-                <ul class="chips">{p.stack.slice(0, 3).map((s) => <li class="chip">{s}</li>)}</ul>
               </div>
             ),
           )}
         </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">// Reviews</span>
+            <h2 class="section__title">What People <span class="accent">Say</span></h2>
+          </div>
+          <p class="section__sub">Rated {fiverr.rating} out of 5 from {fiverr.count} reviews on Fiverr.</p>
+        </div>
+
+        <h3 class="subhead reveal">From colleagues on LinkedIn</h3>
+        <div class="carousel reveal" data-carousel>
+          <div class="carousel__track" tabindex="0" role="region" aria-label="LinkedIn recommendations">
+          {recommendations.map((v) => (
+            <figure class="card review">
+              <blockquote>{v.quote}</blockquote>
+              <figcaption><strong>{v.name}</strong><br />{v.relation}</figcaption>
+            </figure>
+          ))}
+          </div>
+          <div class="carousel__nav">
+            <button class="btn btn--sm" type="button" data-dir="-1" aria-label="Previous recommendation">←</button>
+            <button class="btn btn--sm" type="button" data-dir="1" aria-label="Next recommendation">→</button>
+          </div>
+        </div>
+        <p><a href={`${profile.linkedin}/details/recommendations/`} target="_blank" rel="noopener">Read the full recommendations on LinkedIn ↗</a></p>
+
+        <h3 class="subhead reveal">From clients on Fiverr</h3>
+        <div class="carousel reveal" data-carousel>
+          <div class="carousel__track" tabindex="0" role="region" aria-label="Fiverr reviews">
+          {[...featuredReviews, ...otherReviews].map((v) => (
+            <figure class="card review">
+              <p class="review__stars" role="img" aria-label={`${v.stars} out of 5 stars`}>{'★'.repeat(v.stars)}{'☆'.repeat(5 - v.stars)}</p>
+              <blockquote>{v.text}</blockquote>
+              <figcaption>{v.by} · {v.country}</figcaption>
+            </figure>
+          ))}
+          </div>
+          <div class="carousel__nav">
+            <button class="btn btn--sm" type="button" data-dir="-1" aria-label="Previous review">←</button>
+            <button class="btn btn--sm" type="button" data-dir="1" aria-label="Next review">→</button>
+          </div>
+        </div>
+        <p><a href={fiverr.url} target="_blank" rel="noopener">See my Fiverr profile ↗</a></p>
       </div>
     </section>
 
@@ -247,7 +302,7 @@ const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices',
             <span class="eyebrow">// Credentials</span>
             <h2 class="section__title">Certi<span class="accent">fied</span></h2>
           </div>
-          <p class="section__sub">Verified credentials in cloud architecture, contact centers and ERP.</p>
+          <p class="section__sub">Proof of training in cloud systems, phone support and business software.</p>
         </div>
         <div class="certs">
           {certifications.map((c) => (
@@ -255,6 +310,7 @@ const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices',
               <span class="cert__code" aria-hidden="true">{c.code}</span>
               <div>
                 <h3>{c.name}</h3>
+                <p class="cert__meaning">{c.meaning}</p>
                 <p>{c.issuer} · {c.year}</p>
               </div>
             </div>
@@ -297,8 +353,8 @@ const marquee = ['Spring Boot', 'AWS Lambda', 'Amazon Connect', 'Microservices',
     <section class="cta" id="contact">
       <div class="container cta__grid">
         <div class="reveal">
-          <h2 class="cta__title">Let's<br /><span>Build.</span></h2>
-          <p class="cta__lead">Hiring for a backend, cloud or contact-center role, or need a hand with an AWS or Odoo project? My inbox is open.</p>
+          <h2 class="cta__title">Let's<br /><span>Talk.</span></h2>
+          <p class="cta__lead">Need a website, a business app or an automated phone line? Or hiring a software engineer? Tell me about it.</p>
         </div>
         <div class="contact-card reveal">
           <p class="contact-card__email">{profile.email}</p>

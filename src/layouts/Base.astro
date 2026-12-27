@@ -6,6 +6,9 @@ import '@fontsource/space-grotesk/700.css';
 import '@fontsource/jetbrains-mono/600.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
+import displayFont from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
+import monoFont from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2?url';
+import bodyFont from '@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2?url';
 import { profile } from '../data/profile';
 
 interface Props {
@@ -36,6 +39,9 @@ const personSchema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -93,6 +99,23 @@ const personSchema = {
           menuBtn?.setAttribute('aria-expanded', 'false');
         }),
       );
+
+      // Review carousels: each arrow moves by one card
+      document.querySelectorAll('[data-carousel]').forEach((c) => {
+        const track = c.querySelector<HTMLElement>('.carousel__track')!;
+        // No arrows when every card already fits
+        const nav = c.querySelector<HTMLElement>('.carousel__nav')!;
+        const sync = () => (nav.hidden = track.scrollWidth <= track.clientWidth + 8);
+        sync();
+        addEventListener('resize', sync);
+        c.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((btn) =>
+          btn.addEventListener('click', () => {
+            const card = track.firstElementChild as HTMLElement;
+            const step = card.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+            track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
+          }),
+        );
+      });
 
       // Reveal on scroll
       const items = document.querySelectorAll('.reveal');

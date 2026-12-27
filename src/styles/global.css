@@ -416,3 +416,21 @@ a.mini:hover .chip { color: #0e0e0e; border-color: #0e0e0e; }
   .theme-toggle { width: 38px; height: 38px; }
   .stat__label { font-size: 0.55rem; }
 }
+
+/* Collapsed tool names, so the page reads plainly by default. */
+.tech { margin-top: auto; }
+.tech summary { cursor: pointer; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; }
+.tech .chips { margin-top: 0.75rem; }
+.cert p.cert__meaning { font-family: inherit; font-size: 0.85rem; text-transform: none; letter-spacing: 0; margin-bottom: 0.35rem; }
+
+.carousel { margin: 1rem 0 1.5rem; }
+.carousel__track { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 8px 10px 0; scrollbar-width: thin; }
+.carousel__track > .review { flex: 0 0 min(85%, 340px); scroll-snap-align: start; }
+.carousel__nav { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.75rem; }
+.review { display: flex; flex-direction: column; gap: 0.75rem; margin: 0; }
+.review blockquote { margin: 0; }
+.review figcaption { margin-top: auto; font-size: 0.85rem; }
+.review__stars { color: var(--red); margin: 0; }
+.carousel__nav[hidden] { display: none; }
+/* Stack from the start on phones, so a late font cannot re-wrap the buttons and shift the page. */
+@media (max-width: 480px) { .hero__cta { flex-direction: column; align-items: flex-start; } }
