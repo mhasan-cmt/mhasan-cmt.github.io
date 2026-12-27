@@ -352,7 +352,7 @@ a.mini:hover .chip { color: #0e0e0e; border-color: #0e0e0e; }
 }
 
 /* Collapse nav into a menu before the links run out of room. */
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .nav__links {
     display: none; position: absolute; top: 72px; left: 0; right: 0;
     flex-direction: column; gap: 0; background: var(--bg); border-bottom: var(--border);

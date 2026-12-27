@@ -112,7 +112,7 @@ const personSchema = {
           btn.addEventListener('click', () => {
             const card = track.firstElementChild as HTMLElement;
             const step = card.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
-            track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
+            track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
           }),
         );
       });

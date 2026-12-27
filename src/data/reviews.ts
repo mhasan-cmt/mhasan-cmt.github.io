@@ -13,7 +13,7 @@ export const recommendations = [
   },
   {
     name: 'Rifat Hossain',
-    relation: 'Studied together · May 2023',
+    relation: 'Studied together · May 2023 · Shafin is Mahmudul\u2019s nickname',
     quote: "Shafin's ability to tackle complex problems and deliver efficient solutions sets him apart. His commitment to continuous learning and adaptability makes him an asset to any team.",
   },
 ];
